@@ -6,6 +6,16 @@ JaCoCo coverage gate and an Allure report around a small shipping-cost calculato
 
 Enforce a coverage threshold (80% lines and branches) with JaCoCo and produce a readable Allure test report from the same test run.
 
+## Structure
+
+```
+jacoco-allure/
+├── pom.xml                                   # jacoco:check (coverage.min 0.80), allure-maven, AspectJ argLine
+└── src/
+    ├── main/java/lab/Shipping.java           # shipping-cost calculator
+    └── test/java/lab/ShippingTest.java       # tests annotated for Allure
+```
+
 ## Run it
 
 Needs Java 21 and Maven (network on first run; the Allure plugin downloads its CLI).
@@ -28,7 +38,7 @@ Expected: the first command ends with `BUILD SUCCESS` and writes the report to `
 - Coverage says code ran, not that it was asserted; pair it with mutation testing (see `pitest`).
 - Always use `clean` when repeating a failing scenario, because JaCoCo appends to `target/jacoco.exec` and stale data can hide the failure.
 - `allure:report` is not bound to the build because it downloads a CLI; CI can publish `target/allure-results` instead.
-- Allure's `.allure` download folder appears inside this folder after the report runs.
+- Allure's `.allure` download folder (the CLI, about 120 files) appears inside this folder after the report runs. It is not in the root `.gitignore`, so add `.allure/` to your own ignore file before committing from here.
 
 ## When not to use it
 

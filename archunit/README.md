@@ -6,6 +6,18 @@ ArchUnit rules for web, service and repo layering and package cycles, checked ag
 
 Turn architecture decisions into tests that fail the build when violated, and show that the rules really do catch a violation.
 
+## Structure
+
+```
+archunit/
+├── pom.xml
+└── src/
+    ├── main/java/lab/
+    │   ├── orders/{web,service,repo}/        # OrderController, OrderService, OrderRepository (valid layering)
+    │   └── bad/{web,repo}/                   # BadController, BadRepository (deliberate cycle)
+    └── test/java/lab/ArchitectureTest.java   # the layer and cycle rules
+```
+
 ## Run it
 
 Needs Java 21 and Maven (network on first run).

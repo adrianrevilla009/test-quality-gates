@@ -6,6 +6,18 @@ Error Prone, Checkstyle and SpotBugs wired into one Maven build, with sample fil
 
 Run three static analysers as build gates, Error Prone at compile time, Checkstyle and SpotBugs in `verify`, and show each of them failing on bad code.
 
+## Structure
+
+```
+static-analysis-spotbugs-errorprone-checkstyle/
+├── pom.xml                                   # Error Prone compiler args, Checkstyle, SpotBugs, bad-* profiles
+├── checkstyle.xml                            # small ruleset
+├── src/main/java/lab/OrderLabel.java         # clean code, passes every gate
+└── samples/
+    ├── lint/BadLint.java                     # added by -Pbad-lint (Checkstyle, SpotBugs findings)
+    └── errorprone/BadErrorProne.java         # added by -Pbad-errorprone (compile error)
+```
+
 ## Run it
 
 Needs Java 21 and Maven (network on first run).

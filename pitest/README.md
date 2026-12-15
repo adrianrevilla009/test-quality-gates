@@ -6,6 +6,18 @@ PIT mutation testing around a small order pricer, with a mutation-score gate and
 
 Fail the build when the mutation score drops below a threshold (90 here), because executing a line is not the same as asserting its behaviour.
 
+## Structure
+
+```
+pitest/
+├── pom.xml                                   # PIT plugin, mutationThreshold 90, `weak` profile
+└── src/
+    ├── main/java/lab/OrderPricer.java        # code under test
+    └── test/java/lab/
+        ├── OrderPricerTest.java              # asserting tests (kill the mutants)
+        └── CoverageOnlyTest.java             # executes the code, asserts little
+```
+
 ## Run it
 
 Needs Java 21 and Maven (network on first run).

@@ -6,6 +6,17 @@ A `@Quarantine` annotation, two quarantined tests, a policy test, and Maven prof
 
 Keep flaky or known-broken tests from blocking merges without deleting them: tag them, run them in a separate job, and require an issue id on every quarantine.
 
+## Structure
+
+```
+test-flakiness-quarantine/
+├── pom.xml                                   # excludedGroups, `quarantine` and `retry-all` profiles
+└── src/test/java/lab/
+    ├── Quarantine.java                       # composed @Tag("quarantine") with a mandatory issue id
+    ├── OrderTotalsTest.java                  # stableSum, flakyAuditTimestamp, brokenCurrencyRounding
+    └── QuarantinePolicyTest.java             # fails the build if a quarantine has a blank issue
+```
+
 ## Run it
 
 Needs Java 21 and Maven (network on first run).
